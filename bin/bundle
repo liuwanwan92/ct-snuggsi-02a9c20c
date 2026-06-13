@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+declare -r \
+  DESTINATION=${DESTINATION:-$( realpath dist/snuggsi.es ) }
+
+# Allow overriding $BUNDLE
+declare -r BUNDLE=${BUNDLE:-
+  html-element/index.es
+  token-list/index.es
+  html-link-element/index.es
+  html-template-element/index.es
+  custom-element-registry/index.es
+  parent-node/index.es
+  event-target/index.es
+  global-event-handlers/index.es
+  component/index.es
+  element/index.es
+} # BUNDLE
+
+echo "  🌳  Bundling …"
+for item in $BUNDLE ; do
+  echo "    🌿 $item"
+done
+
+cat $BUNDLE > $DESTINATION
+echo "  🎯 $DESTINATION "

@@ -1,0 +1,10 @@
+const { describe, serve, browse }
+  = require ('test')
+
+
+describe ('ecmascript extension', test => {
+
+  test.ok (true)
+
+  test.end ()
+})

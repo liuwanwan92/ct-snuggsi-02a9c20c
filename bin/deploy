@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+declare -rx \
+  TEAM=devpunks \
+  DOMAIN=snuggsi.com
+
+echo "🚢  Deploying to Δ Vercel"
+echo "  👇"
+
+vercel switch $TEAM
+vercel deploy --prod
+vercel domains inspect $DOMAIN
+
+echo

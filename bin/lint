@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+COUNT="wc -l" # Output lines
+TRIM=" tr -d" #Translate deletion
+CODE=${1:-./dist/snuggsi.es} # Distribution
+LINT="./node_modules/.bin/standard $CODE"
+NUMBER_OF_WARNINGS=`$LINT | $COUNT | $TRIM " "`
+
+
+echo
+echo "👓  Performing Lint Check Started..."
+echo "  👇"
+echo "  ⚠️  $CODE 👉  $NUMBER_OF_WARNINGS warnings"
+echo

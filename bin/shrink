@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+declare -r \
+  SHRINK=node_modules/.bin/uglifyjs
+
+declare -ar \
+  extensions=(es js)
+
+echo "  🌿  Shrinking …"
+for extension in ${extensions[@]}
+do
+  declare INPUT=dist/snuggsi.$extension
+  declare OUTPUT=dist/snuggsi.min.$extension
+
+  echo "   🌲  $INPUT  🌿  $OUTPUT"
+
+  $SHRINK                  \
+    --compress             \
+    --mangle safari10=true \
+    --output $OUTPUT       \
+  $INPUT
+done
+
+echo

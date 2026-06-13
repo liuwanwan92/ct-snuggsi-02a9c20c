@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+START=` date +%s `
+
+echo
+echo " ⏰  Compilation Process Started … 👉  `date -r $START` "
+echo
+
+bin/bundle \
+  && bin/transpile \
+  && bin/shrink    \
+  && bin/compress
+
+FINISH=` date +%s `
+
+echo " 🏁  Compilation Process Finished 👉  `date -r $FINISH` "
+echo
+echo "  🕓  Total compilation duration 👉  $((FINISH - START)) secs."
+echo

@@ -1,0 +1,122 @@
+{
+  "name": "snuggsi",
+  "license": "MIT",
+  "version": "2024.12.32-516",
+  "contributors": [],
+  "author": [
+    "Snuggs",
+    "Brandondees"
+  ],
+  "keywords": [
+    "web",
+    "components",
+    "webcomponents",
+    "web-components",
+    "custom",
+    "elements",
+    "customelements",
+    "custom-elements"
+  ],
+  "description": "Easy Web Components in ~1kB",
+  "homepage": "https://github.com/devpunks/snuggsi#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devpunks/snuggsi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/devpunks/snuggsi/issues"
+  },
+  "workspaces": [],
+  "main": "index.es",
+  "browser": "index.js",
+  "files": [
+    "/dist/*.min*"
+  ],
+  "packageManager": "npm@9.5.1",
+  "module": "./dist/snuggsi.min.es",
+  "unpkg": "./dist/snuggsi.min.es.js",
+  "config": {
+    "PORT": "4321"
+  },
+  "exports": {
+    ".": {
+      "import": "./index.es",
+      "require": "./index.es",
+      "default": "./index.js",
+      "unpkg": "./dist/snuggsi.min.es.js",
+      "browser": {
+        "default": "./dist/snuggsi.min.es.js"
+      }
+    },
+    "./test": {
+      "import": "./test/index.es",
+      "require": "./test/index.js",
+      "default": "./test/index.js",
+      "browser": {
+        "default": "./test/testharness.js"
+      }
+    }
+  },
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "os": [
+    "win32",
+    "linux",
+    "darwin",
+    "android"
+  ],
+  "engines": {
+    "npm": ">=9.x",
+    "node": ">=18.x"
+  },
+  "directories": {
+    "bin": "bin",
+    "example": "examples"
+  },
+  "bin": {
+    "snuggsi": "bin/snuggsi"
+  },
+  "watch": [
+    ".",
+    "watch",
+    "element",
+    "component",
+    "token-list",
+    "parent-node",
+    "event-target",
+    "html-element",
+    "global-event-handlers",
+    "html-template-element",
+    "custom-element-registry"
+  ],
+  "bundleDependencies": [],
+  "dependencies": {
+    "snuggsi": "file:.",
+    "basic-auth": "^2.0.1",
+    "koa": "^2.15.3",
+    "koa-cors": "^0.0.16",
+    "koa-static": "^5.0.0"
+  },
+  "devDependencies": {
+    "buble": "^0.20.0",
+    "jsdom": "^25.0.1",
+    "nyc": "^17.1.0",
+    "puppeteer-core": "^23.11.1",
+    "standard": "^17.1.2",
+    "uglify-es": "^3.3.9"
+  },
+  "scripts": {
+    "start": "snuggsi serve",
+    "cover": "snuggsi cover",
+    "watch": "snuggsi watch",
+    "install": "echo  Installing snuggsi",
+    "postinstall": "echo Post install linking",
+    "preinstall": "echo  pre-Installing snuggsi",
+    "preversion": "echo 'npm preversion (test)'",
+    "version": "echo 'npm version (build)' # git add -A dist",
+    "postversion": "echo 'npm postversion (publish)' # git push && git push --tags",
+    "test": "bin/test"
+  }
+}

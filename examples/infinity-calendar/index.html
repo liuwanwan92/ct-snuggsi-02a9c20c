@@ -1,0 +1,73 @@
+<title>snuggsi ツ - &lt;infinity-calendar&gt;</title>
+
+<meta charset=UTF-8>
+<meta name=viewport content=width=device-width,initial-scale=1>
+
+<link rel=stylesheet href=https://devpunks.herokuapp.com/typography.css>
+
+<!-- https://jakearchibald.com/2016/link-in-body -->
+<link
+  as=style
+  rel='preload stylesheet'
+  href=/examples/infinity-calendar/infinity-calendar.css
+>
+<link
+  as=fetch
+  rel=preload
+  id=header-group
+  href=/examples/header-group
+>
+
+
+<header-group>
+  <h2 slot=header>&lt;infinity-calendar&gt;</h2>
+
+  <p slot=subheader>
+    <a Title='See more componentexamples' href=/examples>See more component examples</a>
+  </p>
+
+<!--
+    <li>
+      <a target=external href=http://jessewolgamott.com/react-calendar-table-example>react-calendar-table-example</a>
+
+    <li>
+      <a target=external href=http://teuxdeux.com>teudeux.com</a>
+-->
+</header-group>
+
+
+<infinity-calendar>
+
+  <header>
+    <select name=month>
+      <template name=months>
+        <option value={#}>{self}
+      </template>
+    </select>
+
+    <select name=year>
+      <template name=years>
+        <option value={self}>{self}
+      </template>
+    </select>
+  </header>
+
+  <menu>
+    <button onclick=previous>Previous</button>
+    <button onclick=next>Next</button>
+  </menu>
+
+  <template name=days>
+    <a href=#{day} onclick=dayclick>
+      <time datetime>{day}</time>
+    </a>
+  </template>
+
+</infinity-calendar>
+
+<script src=/dist/snuggsi.js></script>
+
+<script src=/examples/infinity-calendar/infinity-calendar.es></script>
+
+<script src=/browser-sync.es></script>
+

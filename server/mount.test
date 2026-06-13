@@ -1,0 +1,24 @@
+const
+  test = require ( 'node:test' )
+, { readFileSync: read } = require ( 'node:fs' )
+
+, Server = require ('./index.es')
+
+
+test ('mount resource location to an endpoint', async t => {
+
+  const
+    server =
+      ( new Server )
+//      .mount `foo`
+        .serve `public`
+
+  , { body }
+      = await fetch (`http://localhost:${process.env.PORT}/favicon.ico`)
+
+
+//t.equal
+//  ( await read (body), read `./public/favicon.ico` )
+
+  server.close ``
+})

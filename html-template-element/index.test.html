@@ -1,0 +1,14 @@
+<h1><code>Template (<var>name</var>)</code></h1>
+
+<template name=foo>
+  <span>Hello {planet}!</span>
+</template>
+
+<script>
+  console.log('WTF This actually works FROM TEST', document.querySelector('template').content.textContent, window.Element, window.Template, window.customElements.define)
+
+  Template('foo')
+    .bind( [ {planet:'Sun'}, {planet:'Earth'} ] )
+
+    console.log( 'TEMPLATE', document.documentElement.outerHTML )
+</script>

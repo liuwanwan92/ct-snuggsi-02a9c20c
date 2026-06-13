@@ -1,0 +1,27 @@
+@import './counter.css';
+@import './images.css';
+@import './style.css';
+
+/* CSS logic ------------------------------------- */
+to-do form /* no tasks */
+  > menu { display: none }
+
+to-do form > article
+  ~ menu { display: flex }
+
+to-do form /* state machine */
+  > input[type=radio] { display: none }
+
+to-do form input#active:checked
+  ~ article input:checked,
+
+to-do form input#active:checked
+  ~ article input:checked
+    ~ * { display:none }
+
+to-do form input#completed:checked
+  ~ article input:not(:checked),
+
+to-do form input#completed:checked
+  ~ article input:not(:checked)
+    ~ * { display:none }

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+declare -r \
+  MAXIMUM=1500 \
+  DIRECTORY=dist
+
+declare -r LIBRARY="${DIRECTORY}/snuggsi.min.es.br"
+declare -r OCTETS=$(
+  ls -nl $LIBRARY | awk '{print $5}'
+) # OCTETS
+
+echo
+echo "🚏 snuggsiツ Weight Check"
+echo "  ⚠️  Maximum allowable weight 👉  $MAXIMUM OCTETS"
+
+echo "  👇"
+echo "  📃  $LIBRARY"
+
+[[ $OCTETS -lt $MAXIMUM ]] \
+  && echo "    ✅  Weight 👉  $OCTETS OCTETS" \
+  && echo && exit
+
+echo "    🔴  Weight 👉  $OCTETS OCTETS"
+echo "      ❌  Overweight by $((OCTETS - MAXIMUM)) OCTETS"
+echo && exit 1
+

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+declare -r \
+  ROOT=dist \
+  TRANSPILER=bin/transpile.es
+
+declare -rx \
+  INPUT=${INPUT:-$ROOT/snuggsi.es}   \
+  OUTPUT=${OUTPUT:-$ROOT/snuggsi.js}
+
+echo
+echo "  🌲  Transpiling …"
+echo "    🌳  $INPUT  🎄🌲  $OUTPUT"
+echo
+
+
+node $TRANSPILER > $OUTPUT

@@ -1,0 +1,51 @@
+const
+  { test }
+      = require ('snuggsi')
+  , fixture
+      = new (require ('./index.es'))
+  , context = {}
+
+
+test `.get`
+
+(assert => {
+  fixture.get (context)
+
+  assert ( context.status == 200 )
+})
+
+
+test `.put`
+
+(assert => {
+  fixture.put (context)
+
+  assert ( context.status == 200 )
+})
+
+
+test `.post`
+
+(assert => {
+  fixture.post (context)
+
+  assert ( context.status == 200 )
+})
+
+
+test `.patch`
+
+(t => {
+  fixture.patch (context)
+
+  assert ( context.status == 200 )
+})
+
+
+test `.delete`
+
+(t => {
+  fixture.delete (context)
+
+  assert ( context.status == 200 )
+})

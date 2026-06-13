@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# See .travis.yml for more details
+echo
+echo "🚔 Continuously integrating..."
+echo "  👇"
+
+bin/snuggsi publish && bin/snuggsi cover
+
+echo

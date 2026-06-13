@@ -1,0 +1,225 @@
+<!doctype html>
+
+
+<title>&lt;crypto-cookbook&gt;</title>
+
+<meta name=viewport content=width=device-width,initial-scale=1>
+
+<link
+  as=fetch
+  rel=preload
+  id=header-group
+  href=/examples/header-group>
+
+<link rel=stylesheet href=/typography.css>
+
+<script src=//unpkg.com/snuggsi></script>
+
+<header-group>
+  <h2 slot=header>&lt;crypto-cookbook&gt;</h2>
+</header-group>
+
+<p>We're cooking! - Learn how to put together a recipe that works for you!</p>
+
+<h2>The Bottom</h2>
+
+<dl>
+  <dt>Coin Name</dt>
+  <dd>Why it is at the bottom</dd>
+</dl>
+
+<cook-book>
+
+<table>
+
+  <thead>
+    <tr>
+      <td>Coin Name
+      <td>Market Cap
+      <td>24hr. Volume
+      <td>Circulating Supply
+      <td>Total Supply
+      <td>Maximum Supply
+      <td>Utility
+      <td>Price
+      <td>24hr. Spread / Change
+      <td>Time Released
+      <td>Historic Performance
+      <td>Quarterly Ratings
+      <td>Average Score
+    </tr>
+  </thead>
+
+<!--
+//<tbody>
+//  <tr>
+//    <td colspan=13>
+//      <label>Search: </label>
+
+//      <select>
+//      <template name=coins>
+//        <option>{name} ({symbol})
+//      </template>
+//      </select>
+//    </td>
+//  </tr>
+
+//  <tr>
+//  </tr>
+
+
+//</tbody>
+-->
+
+</table>
+
+  <template name=recipes>
+  <tr>
+    <td><!-- Name -->
+      <output name=rating>9</output>
+
+      <section style='font-weight:bold;'>
+        <a
+          style='margin:0 0 1em; display: block;text-align: center;'
+          rel=external
+          target=coinmarketcap
+          title='{name} ({symbol})'
+          href=https://coinmarketcap.com/currencies/{name}>
+            {name}
+        </a>
+          
+        (<strong>{symbol}</strong>)
+      </section>
+    </td>
+
+
+    <td><!-- Market Cap -->
+      <output name=rating>9</output>
+      <var name=value>$ 224 <strong>B</strong></var>
+    </td>
+
+    <td><!-- Volume -->
+      <output name=rating>9</output>
+      <var name=value>$ 11.2 <strong>B</strong></var>
+    </td>
+
+    <td><!-- Circulating Supply -->
+      <output name=rating>9</output>
+      <var name=value>16.8 <strong>M</strong></var>
+    </td>
+
+    <td><!-- Total Supply -->
+      <output name=rating>9</output>
+      <var name=value>21<strong>M</strong></var>
+    </td>
+
+    <td><!-- Maximum Supply -->
+      <output name=rating>9</output>
+      <var name=value>21 <strong>M</strong></var>
+    </td>
+
+    <td><!-- Utility -->
+      <output name=rating>?</output>
+      <var name=value>?</var>
+    </td>
+
+    <td><!-- Price -->
+      <output name=rating>3</output>
+      <var name=value id=price>$ 0 <strong>USD</strong></var>
+    </td>
+
+    <td><!-- Price -->
+      <output name=rating>3</output>
+      <var name=value>-5 <strong>%</strong></var>
+    </td>
+
+    <td><!-- Time Released -->
+      <output name=rating>9</output>
+      <var name=value>Yes</var>
+    </td>
+
+    <td><!-- Performance -->
+      <output name=rating>9</output>
+      <var name=value>Longevity</var>
+    </td>
+
+    <td><!-- Quarterly Ratings -->
+      <output name=rating>6</output>
+      <var name=value>Market News</var>
+    </td>
+
+    <td><!-- Score (Average of all the ratings combined -->
+      <output name=rating>8</output>
+      <var name=value>Very Good</var>
+    </td>
+
+  </tr>
+  </template>
+
+</cook-book>
+
+
+<style>
+
+cook-book table {
+  color: #444;
+  width: 100vw;
+  margin: 2em 0;
+  font-size: 0.6em;
+  line-height: 1em;
+  background: #eee;
+  text-align: left;
+}
+cook-book thead {
+  font-weight: bold;
+  font-size: 0.9em;
+}
+cook-book td {
+  outline: 2px dashed #aaa;
+  padding: 1em;
+}
+
+output { display: block; background: white; margin: 1.4em 0; font-size: 2.2em; text-align: center;  }
+</style>
+
+
+<script>
+
+Element `cook-book`
+
+(class extends HTMLElement {
+
+  initialize () {
+    this.context.recipes
+      = ['BTC', 'ETH', 'LTC']
+  }
+
+  onconnect ()
+    { this.fetch () }
+
+  get coins () {
+    return ( this.context.coins || [] )
+//    .map ( coin => ({ name: coin.name, symbol: coin.symbol }) )
+      .slice (0, 10) // top 10 tokens
+  }
+
+  fetch (heartbeat = 15000) {
+    console.warn ('recipes', this.recipes)
+
+    fetch ( 'https://api.coinmarketcap.com/v1/ticker/?limit=0' )
+    .then ( response => response.json () )
+    .then ( coins => (this.context.coins = coins) )
+    .then ( this.render.bind (this) )
+    .then ( _ => setTimeout (this.fetch.bind (this), heartbeat) )
+  }
+
+  get recipes () {
+    return this.coins.filter
+      (coin => this.context.recipes.includes (coin.symbol))
+  }
+
+})
+
+</script>
+
+<script src=/browser-sync.es></script>

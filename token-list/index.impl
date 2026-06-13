@@ -1,0 +1,28 @@
+"use strict"
+
+// `TokenList`
+// TreeWalker
+//   - https://github.com/tmpvar/jsdom/pull/1447
+//   - https://github.com/tmpvar/jsdom/blob/bf2d5dd935a925b0407a27b4a725bbc954168fb1/lib/jsdom/living/nodes/Document-impl.js#L680-L693
+//   - FIX webidl2js - https://github.com/tmpvar/jsdom/pull/1447/files#r59154073
+//   - https://github.com/tmpvar/jsdom/blob/master/lib/jsdom/living/traversal/TreeWalker-impl.js
+//
+// NodeIterator
+//   - https://github.com/tmpvar/jsdom/pull/1092
+//   - https://github.com/tmpvar/jsdom/blob/master/lib/jsdom/living/traversal/NodeIterator-impl.js
+
+const
+  idlUtils    = require ('../generated/utils')
+, conversions = require ('webidl-conversions')
+
+exports.implementation = class TokenListImpl {
+
+  constructor (constructorArgs, privateData) {
+
+    const visit
+  
+  }
+
+  bind (context) {}
+
+}

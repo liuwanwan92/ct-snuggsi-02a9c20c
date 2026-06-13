@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "*.es": "javascript",
+        "*.test": "javascript"
+    }
+}

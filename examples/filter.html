@@ -1,0 +1,38 @@
+<title>snuggsi ツ - Filter List</title>
+
+<title>snuggsi ツ - Autocomplete Dropdown List</title>
+
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+
+<script src=/></script>
+
+<link rel=stylesheet href=/typography.css>
+
+<header-group>
+  <h2 slot=header>&lt;list-filter&gt;</h2>
+  <a  slot=subheader Title='See more component examples' href=/examples/>See more component examples</a>
+</header-group>
+
+
+<p>
+  This is a refactor of
+  <a href='https://jsfiddle.net/nomzz/Kp3s7'>https://jsfiddle.net/nomzz/Kp3s7</a>
+</p>
+
+<h1>List of Countries</h1>
+
+<list-filter>
+  <form action='#'>
+    <label for='search'>Search</label>
+    <input id='search' placeholder='Search'>
+  </form>
+
+  <ul>
+    <template name=items>
+      <li><a href=#{slug}>{name}</a>
+    </template>
+  </ul>
+
+  <script src='filter.js' defer> </script>
+</list-filter>

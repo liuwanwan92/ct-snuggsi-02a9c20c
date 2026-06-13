@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+# ARGUMENT PARSING - https://stackoverflow.com/q/192249
+# Arrays - https://linuxconfig.org/how-to-use-arrays-in-bash-script
+function locate {
+  for location in ${@} ; do
+    echo $( realpath "${location}" )
+  done
+} # locate
+
+declare -a -x \
+  RESOURCES=( $( locate "$PARAMS" ) )
+
+echo ; echo "${#RESOURCES} RESOURCE(S):"
+
+for resource in $RESOURCES ; do
+  echo "  📂  ${resource}"
+done ; echo

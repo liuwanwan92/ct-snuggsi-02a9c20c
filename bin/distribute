@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+
+echo
+echo "📰 Distributing"
+echo "  👇"
+echo "  📝 Committing changes to library..."
+echo
+
+
+# snuggsi.es =============================================================
+git add dist/snuggsi.es
+git commit --message ":muscle: bump BUNDLED distribution dist/snuggsi.es"
+
+git add dist/snuggsi.min.es
+git commit --message ":muscle: bump MINIFIED distribution dist/snuggsi.min.es"
+
+git add dist/snuggsi.min.es.br
+git commit --message ":muscle: bump BROTLI distribution dist/snuggsi.min.es.br"
+
+git add dist/snuggsi.min.es.deflate
+git commit --message ":muscle: bump BROTLI distribution dist/snuggsi.min.es.deflate"
+
+git add dist/snuggsi.min.es.gz
+git commit --message ":muscle: bump GZIP distribution dist/snuggsi.min.es.gz"
+
+git add dist/snuggsi.min.es.zlib
+git commit --message ":muscle: bump ZLIB distribution dist/snuggsi.min.es.zlib"
+
+
+# snuggsi.js =============================================================
+git add dist/snuggsi.js
+git commit --message ":muscle: bump TRANSPILED distribution dist/snuggsi.js"
+
+git add dist/snuggsi.min.js
+git commit --message ":muscle: bump MINIFIED distribution dist/snuggsi.min.js"
+
+git add dist/snuggsi.min.js.br
+git commit --message ":muscle: bump BROTLI distribution dist/snuggsi.min.js.br"
+
+git add dist/snuggsi.min.js.deflate
+git commit --message ":muscle: bump BROTLI distribution dist/snuggsi.min.js.deflate"
+
+git add dist/snuggsi.min.js.gz
+git commit --message ":muscle: bump GZIP distribution dist/snuggsi.min.js.gz"
+
+git add dist/snuggsi.min.js.zlib
+git commit --message ":muscle: bump ZLIB distribution dist/snuggsi.min.js.zlib"
+
+
+# unpkg.com ==============================================================
+# Make unpkg.com happy https://unpkg.com
+cp dist/snuggsi.js index.js
+
+git add index.js
+git commit --message ":muscle: bump ??? distribution index.js"
+
+# THIS IS A HACK due to unpkg.com not supporting application/ecmascript
+# See https://github.com/devpunks/snuggsi/issues/174
+cp dist/snuggsi.min.es dist/snuggsi.min.es.js
+
+git add dist/snuggsi.min.es.js
+git commit --message ":muscle: bump ??? distribution dist/snuggsi.min.es.js"
+
+echo 'TODO: `git diff && git add && git commit` Routine'
+git status
+git diff --quiet # Check for dirty files

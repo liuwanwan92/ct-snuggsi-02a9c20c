@@ -1,0 +1,13 @@
+const
+  { test, serve, browse }
+    = require ('.')
+
+
+test ('test',
+  t => { t.assert (test), t.end () } )
+
+test ('serve',
+  t => { t.assert (serve), t.end () } )
+
+test ('browse',
+  t => { t.assert (browse), t.end () } )

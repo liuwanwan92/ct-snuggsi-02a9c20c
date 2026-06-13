@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+declare -rx  DIRECTORY=${1:-`pwd`} # default working directory to current location
+declare -irx PORT=${PORT:-3000}
+declare -irx BROWSER_PORT=$PORT+1
+declare -r   BROWSER=$SNUGGSI/node_modules/.bin/browser-sync
+declare -r   CONFIGURATION="--config $SNUGGSI/watch/browser.es"
+declare -r   SERVE=$SNUGGSI/bin/serve
+declare -r   WATCH=$SNUGGSI/bin/watch
+declare -r   BROWSE="$BROWSER start $CONFIGURATION"
+
+echo PORT           $PORT
+echo BROWSER PORT   $BROWSER_PORT
+echo SNUGGSI        $SNUGGSI
+echo BROWSER        $BROWSER
+echo CONFIGURATION  $CONFIGURATION
+echo BROWSE         $BROWSE
+echo WATCH          $WATCH
+
+
+$SERVE $DIRECTORY & $WATCH & $BROWSE
+
+echo
