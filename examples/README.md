@@ -6,7 +6,7 @@ https://github.com/koajs/koa/issues/979
 https://github.com/gothinkster/realworld
 
 
-## [Component Registry](http://snuggsi.herokuapp.com/examples)
+## [Component Registry](../docs/BROWSER-INTEGRATION.md)
 
 
 ## The Template

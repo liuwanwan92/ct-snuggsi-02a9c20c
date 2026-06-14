@@ -1,0 +1,63 @@
+<!--
+  snuggsi ツ - [在此填写组件名称 / Component Name]
+
+  加载方式 / Loading: CDN shorthand (unpkg.com)
+  是否需要 polyfill / Polyfill needed: 否 / No (modern browsers)
+  是否需要构建工具 / Build tools needed: 否 / No
+
+  如需兼容旧浏览器 (IE11 等) / For legacy browser support:
+  替换上方 <script> 标签为 / Replace the <script> tag above with:
+    <script type=module src=https://unpkg.com/snuggsi/dist/snuggsi.min.es></script>
+    <script nomodule src=https://unpkg.com/snuggsi/dist/snuggsi.min.js></script>
+
+  完整接入文档 / Full integration guide: docs/BROWSER-INTEGRATION.md
+-->
+<!doctype html>
+
+<title>snuggsi ツ - &lt;[component-name]&gt;</title>
+
+<meta charset=UTF-8>
+<meta name=viewport content=width=device-width,initial-scale=1>
+
+<!-- snuggsi CDN - 一行搞定 / One-line setup -->
+<script src=https://unpkg.com/snuggsi></script>
+
+<style>
+  /* 组件样式 / Component styles */
+  [component-name] {
+    display: block;
+    padding: 1em;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin: 1em 0;
+  }
+</style>
+
+
+<!-- HTML 声明 / HTML Declaration -->
+<component-name>
+  Hello {name}!
+</component-name>
+
+
+<script>
+// Element 定义 / Element Definition
+Element `component-name`
+
+// Class 描述 / Class Description
+(class extends HTMLElement {
+
+  initialize ()
+    { console.log('[component-name] initialized') }
+
+  // token 绑定 / Token binding
+  // {name} 占位符会自动绑定到此 getter
+  // The {name} placeholder auto-binds to this getter
+  get name ()
+    { return 'World 🌎' }
+
+  // 事件处理器会自动注册 / Event handlers auto-register
+  onclick (event)
+    { console.log('clicked:', event.target) }
+})
+</script>
