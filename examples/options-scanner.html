@@ -5,9 +5,11 @@
 
 <link rel=stylesheet href=//www.devpunks.com/typography.css>
 
-<script type=module src=//unpkg.com/snuggsi/snuggsi.es></script>
-<script nomodule src=//unpkg.com/snuggsi/snuggsi.js></script>
-<script nomodule src=//unpkg.com/snuggsi/examples/webcomponents-hi-ce.js></script>
+<!-- snuggsi exposes the global `Element` used by the inline scripts below.
+     Load it CLASSIC (no type=module): the bare specifier resolves to
+     dist/snuggsi.min.es.js. See /USING-IN-THE-BROWSER.md for details. -->
+<script nomodule src=https://cdnjs.cloudflare.com/ajax/libs/webcomponentsjs/1.0.0/webcomponents-hi-ce.js></script>
+<script src=//unpkg.com/snuggsi></script>
 
 <link rel=icon type=image/png href=../public/favicon-16x16.png sizes=16x16>
 
